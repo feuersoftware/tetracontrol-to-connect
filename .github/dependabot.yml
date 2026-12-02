@@ -1,15 +1,18 @@
 version: 2
+
+# All version updates arrive together as one pull request per week, across every ecosystem below.
+# Every update type is included: Dependabot does not propose updates left out of a multi-ecosystem
+# group at all. Security updates are not part of this and still arrive on their own.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+
 updates:
   - package-ecosystem: nuget
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      microsoft:
-        patterns: ["Microsoft.*"]
-        exclude-patterns: ["Microsoft.NET.Test.Sdk"]
-      tests:
-        patterns: ["xunit*", "coverlet*", "Microsoft.NET.Test.Sdk", "Moq", "FluentAssertions", "Bogus"]
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     # The projects target net10.0. Versions from 11 on belong to .NET 11 and do not build or are
     # unsupported here (Microsoft.Extensions.ApiDescription.Server 11 has no tool for net10.0;
     # Serilog.Extensions.* 11 pulls in Microsoft.Extensions.* 11). Raise the bound to 12 when the
@@ -32,13 +35,10 @@ updates:
 
   - package-ecosystem: npm
     directory: /TetraControl2Connect/AdminUI
-    schedule:
-      interval: weekly
-    groups:
-      nuxt:
-        patterns: ["nuxt", "@nuxt/*", "@nuxtjs/*"]
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: monthly
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
