@@ -1,8 +1,8 @@
 version: 2
 
 # All version updates arrive together as one pull request per week, across every ecosystem below.
-# Every update type is included: Dependabot does not propose updates left out of a multi-ecosystem
-# group at all. Security updates are not part of this and still arrive on their own.
+# Every update type is included, because updates left out of a multi-ecosystem group may not be
+# proposed at all. Security updates are not part of this and still arrive on their own.
 multi-ecosystem-groups:
   dependencies:
     schedule:
@@ -13,8 +13,8 @@ updates:
     directory: /
     multi-ecosystem-group: dependencies
     patterns: ["*"]
-    # The projects target net10.0. Versions from 11 on belong to .NET 11 and do not build or are
-    # unsupported here (Microsoft.Extensions.ApiDescription.Server 11 has no tool for net10.0;
+    # The projects target net10.0. Versions from 11 on belong to .NET 11 and are not supported here
+    # (in connect-local-server, Microsoft.Extensions.ApiDescription.Server 11 broke the build, and
     # Serilog.Extensions.* 11 pulls in Microsoft.Extensions.* 11). Raise the bound to 12 when the
     # projects move to .NET 11.
     ignore:
