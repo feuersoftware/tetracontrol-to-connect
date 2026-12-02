@@ -1,0 +1,44 @@
+version: 2
+
+# All version updates arrive together as one pull request per week, across every ecosystem below.
+# Every update type is included, because updates left out of a multi-ecosystem group may not be
+# proposed at all. Security updates are not part of this and still arrive on their own.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    # The projects target net10.0. Versions from 11 on belong to .NET 11 and are not supported here
+    # (in connect-local-server, Microsoft.Extensions.ApiDescription.Server 11 broke the build, and
+    # Serilog.Extensions.* 11 pulls in Microsoft.Extensions.* 11). Raise the bound to 12 when the
+    # projects move to .NET 11.
+    ignore:
+      - dependency-name: "Microsoft.AspNetCore.*"
+        versions: [">= 11"]
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        versions: [">= 11"]
+      - dependency-name: "Microsoft.Extensions.*"
+        versions: [">= 11"]
+      - dependency-name: "System.*"
+        versions: [">= 11"]
+      - dependency-name: "Npgsql.*"
+        versions: [">= 11"]
+      - dependency-name: "Serilog.Extensions.*"
+        versions: [">= 11"]
+      - dependency-name: "Serilog.Settings.Configuration"
+        versions: [">= 11"]
+
+  - package-ecosystem: npm
+    directory: /TetraControl2Connect/AdminUI
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
