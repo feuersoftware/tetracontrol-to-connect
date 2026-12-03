@@ -411,7 +411,7 @@ namespace FeuerSoftware.TetraControl2Connect.Test.Services
                 x => x.Log(
                     LogLevel.Error,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Unsuccessful HTTP-Request")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Unsuccessful HTTP-Request")),
                     null,
                     It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
                 Times.Once);
@@ -483,7 +483,7 @@ namespace FeuerSoftware.TetraControl2Connect.Test.Services
                 x => x.Log(
                     LogLevel.Error,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Error happened on CallService")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Error happened on CallService")),
                     It.IsAny<HttpRequestException>(),
                     It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
                 Times.Once);
