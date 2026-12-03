@@ -39,6 +39,11 @@ updates:
         versions: [">= 11"]
       - dependency-name: "Microsoft.OpenApi"
         versions: [">= 3"]
+      # SQLitePCLRaw 3.x is a new major line (lib.e_sqlite3 now carries SQLite version numbers), while
+      # EF Core 10 brings SQLitePCLRaw 2.1.x. The security pin stays on the latest 2.1.x until EF Core
+      # moves to 3.x.
+      - dependency-name: "SQLitePCLRaw.lib.e_sqlite3"
+        versions: [">= 3"]
 
   - package-ecosystem: npm
     directory: /TetraControl2Connect/AdminUI
