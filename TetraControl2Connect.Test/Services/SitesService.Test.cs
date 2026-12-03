@@ -210,7 +210,7 @@ namespace FeuerSoftware.TetraControl2Connect.Test.Services
                 x => x.Log(
                     LogLevel.Critical,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("NullStandort")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("NullStandort")),
                     It.IsAny<Exception>(),
                     It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
                 Times.Once);
@@ -251,7 +251,7 @@ namespace FeuerSoftware.TetraControl2Connect.Test.Services
                 x => x.Log(
                     LogLevel.Error,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("OrgStandort")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("OrgStandort")),
                     It.IsAny<Exception>(),
                     It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
                 Times.Once);
@@ -291,7 +291,7 @@ namespace FeuerSoftware.TetraControl2Connect.Test.Services
                 x => x.Log(
                     LogLevel.Error,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("ErrorStandort")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("ErrorStandort")),
                     It.IsAny<Exception>(),
                     It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
                 Times.Once);
@@ -343,7 +343,7 @@ namespace FeuerSoftware.TetraControl2Connect.Test.Services
                 x => x.Log(
                     LogLevel.Warning,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Standort2")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Standort2")),
                     It.IsAny<Exception>(),
                     It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
                 Times.Once);

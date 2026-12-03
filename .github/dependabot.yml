@@ -32,11 +32,29 @@ updates:
         versions: [">= 11"]
       - dependency-name: "Serilog.Settings.Configuration"
         versions: [">= 11"]
+      # Swashbuckle.AspNetCore 11 needs Microsoft.OpenApi >= 3, while Microsoft.AspNetCore.OpenApi 10
+      # needs Microsoft.OpenApi < 3, so restore fails with NU1107. Raise or drop these two rules when
+      # the projects move to .NET 11.
+      - dependency-name: "Swashbuckle.AspNetCore*"
+        versions: [">= 11"]
+      - dependency-name: "Microsoft.OpenApi"
+        versions: [">= 3"]
+      # SQLitePCLRaw 3.x is a new major line (lib.e_sqlite3 now carries SQLite version numbers), while
+      # EF Core 10 brings SQLitePCLRaw 2.1.x. The security pin stays on the latest 2.1.x until EF Core
+      # moves to 3.x.
+      - dependency-name: "SQLitePCLRaw.lib.e_sqlite3"
+        versions: [">= 3"]
 
   - package-ecosystem: npm
     directory: /TetraControl2Connect/AdminUI
     multi-ecosystem-group: dependencies
     patterns: ["*"]
+    # vue-tsc 3.3 cannot load TypeScript 7 (`pnpm typecheck` fails with ERR_PACKAGE_PATH_NOT_EXPORTED).
+    # CI does not run the type check, so the build would stay green. Drop this rule once vue-tsc
+    # supports TypeScript 7.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">= 7"]
 
   - package-ecosystem: github-actions
     directory: /
