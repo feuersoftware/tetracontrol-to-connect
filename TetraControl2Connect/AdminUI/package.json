@@ -19,8 +19,8 @@
     "node": "^22.19.0 || >=24.11.0"
   },
   "dependencies": {
-    "@fontsource-variable/public-sans": "^5.3.0",
-    "@iconify-json/lucide": "^1.2.161",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@iconify-json/lucide": "^1.2.165",
     "@microsoft/signalr": "^11.0.0",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.7.0",
@@ -30,6 +30,6 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   }
 }
